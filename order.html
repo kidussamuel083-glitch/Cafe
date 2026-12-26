@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Order Online – Beza Café | ትዕዛዝ</title>
+<meta name="claude:search" content="Checkout page of Beza Café: review the cart, choose delivery, pickup or dine-in, pay by cash, Telebirr, CBE Birr or bank, apply promo code BEZA10 and send the order on WhatsApp.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="stylesheet" href="style.css"></head><body>
+<div class="ph"><div class="w"><h1 data-i="yo"></h1></div></div>
+<section><div class="w"><div class="box">
+<div id="em" style="text-align:center"><p data-i="em"></p><a class="btn g" href="menu.html" data-i="gm"></a><br><button class="btn o" id="again" style="color:var(--text)" data-i="again"></button></div>
+<div id="fm"><div id="cl"></div>
+<div class="seg"><button data-t="d" data-i="dl"></button><button data-t="p" data-i="pk"></button><button data-t="t" data-i="di"></button></div>
+<input id="cn" data-p="nm" maxlength="60"><input id="cp" data-p="ph" inputmode="tel" maxlength="14"><input id="ce" data-p="em2" type="email" maxlength="80">
+<div id="dz"><select id="zn"></select><input id="ca" data-p="ad" maxlength="120"></div>
+<div id="tz" style="display:none"><input id="ct2" data-p="tb" inputmode="numeric" maxlength="4"></div>
+<select id="py"><option value="Cash">Cash</option><option value="Online">Online (Telebirr / CBE Birr)</option><option value="Bank transfer">Bank transfer</option></select><div class="nb" id="pn"></div>
+<input id="pc" data-p="pr" maxlength="12"><input id="nt" data-p="nt" maxlength="150">
+<div class="tl"><span data-i="sub"></span><span id="s1"></span></div><div class="tl"><span data-i="dis"></span><span id="s2"></span></div>
+<div class="tl"><span data-i="del"></span><span id="s3"></span></div><div class="tl b"><span data-i="tot"></span><span id="s4"></span></div>
+<p class="er" id="er"></p><button class="btn g" id="snd" style="width:100%;margin:4px 0" data-i="snd"></button></div>
+</div></div></section>
+<script src="data.js"></script><script src="site.js"></script>
+<script>
+var ty="d",S=load("bzs",{});
+ZN.forEach(function(z){$("zn").append(el("option","",z[0]+" · "+z[1]+" Birr"))});
+if(S.n)$("cn").value=S.n;if(S.p)$("cp").value=S.p;if(S.a)$("ca").value=S.a;
+function calc(){var s=0,n=0;for(var k in CART){s+=I[k][3]*CART[k];n+=CART[k]}var d=$("pc").value.trim().toUpperCase()==="BEZA10"?Math.round(s*.1):0,f=0;if(ty==="d"&&s>0)f=(s-d>=500)?0:ZN[$("zn").selectedIndex][1];return{s:s,n:n,d:d,f:f,t:s-d+f}}
+function up(){var c=calc();$("em").style.display=c.n?"none":"block";$("fm").style.display=c.n?"block":"none";$("again").style.display=(S.last&&Object.keys(S.last).length)?"inline-block":"none";
+ $("s1").textContent=c.s+" Birr";$("s2").textContent="− "+c.d+" Birr";$("s3").textContent=ty==="d"?(c.f?c.f+" Birr":"Free"):"—";$("s4").textContent=c.t+" Birr";
+ var l=$("cl");l.textContent="";Object.keys(CART).forEach(function(k){var r=el("div","cr"),s=el("span","",(L==="am"?I[k][2]:I[k][1])+" · "+I[k][3]*CART[k]+" Birr"),q=el("span"),mi=el("button","","−"),pl=el("button","","+");
+  mi.onclick=function(){CART[k]--;cartSave();up()};pl.onclick=function(){CART[k]=Math.min(20,CART[k]+1);cartSave();up()};q.append(mi,el("b",""," "+CART[k]+" "),pl);r.append(s,q);l.append(r)});
+ document.querySelectorAll(".seg button").forEach(function(b){b.className=b.getAttribute("data-t")===ty?"on":""});
+ $("dz").style.display=ty==="d"?"block":"none";$("tz").style.display=ty==="t"?"block":"none";
+ var p=$("py").value,pn=$("pn");pn.style.display=p==="Cash"?"none":"block";pn.textContent=p==="Online"?t("on"):t("bt")}
+function send(){var c=calc(),n=$("cn").value.trim(),p=$("cp").value.replace(/[\s-]/g,""),a=$("ca").value.trim(),tb=$("ct2").value.trim();
+ if(!c.n||!n||!/^(\+?251|0)9\d{8}$/.test(p)||(ty==="d"&&!a)||(ty==="t"&&!tb)){$("er").textContent=t("er");return}$("er").textContent="";
+ var body={name:n,phone:p,email:$("ce").value.trim(),type:ty,address:a,zone:$("zn").selectedIndex,table:tb,note:$("nt").value.trim(),pay:$("py").value,promo:$("pc").value.trim(),
+  items:Object.keys(CART).map(function(k){return{id:+k,qty:CART[k]}})};
+ S.n=n;S.p=p;S.a=a;S.last=JSON.parse(JSON.stringify(CART));save("bzs",S);$("snd").disabled=true;
+ fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
+ .then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d}})})
+ .then(function(x){$("snd").disabled=false;if(!x.ok){$("er").textContent=x.d.error||t("er");return}
+  clearCart();if(x.d.checkout_url&&x.d.checkout_url.indexOf("https://")===0){location.href=x.d.checkout_url;return}wa(x.d.ref,x.d.total,body,c)})
+ .catch(function(){$("snd").disabled=false;clearCart();wa("",c.t,body,c)})}
+function clearCart(){for(var j in CART)delete CART[j];cartSave();up()}
+function wa(ref,total,b,c){var ln=["*Beza Café order "+ref+"*","Type: "+(b.type==="d"?"Delivery":b.type==="p"?"Pickup":"Dine-in")];
+ for(var k in S.last)ln.push("- "+S.last[k]+" x "+I[k][1]+" ("+I[k][3]*S.last[k]+")");
+ ln.push("Subtotal: "+c.s+" Birr");if(c.d)ln.push("Discount BEZA10: -"+c.d);if(b.type==="d")ln.push("Delivery ("+ZN[b.zone][0]+"): "+c.f);
+ ln.push("*Total: "+total+" Birr*","Payment: "+b.pay,"Name: "+b.name,"Phone: "+b.phone);
+ if(b.type==="d")ln.push("Address: "+b.address);if(b.type==="t")ln.push("Table: "+b.table);if(b.note)ln.push("Note: "+b.note);
+ location.href="https://wa.me/"+N+"?text="+encodeURIComponent(ln.join("\n"))}
+document.querySelectorAll(".seg button").forEach(function(b){b.onclick=function(){ty=b.getAttribute("data-t");up()}});
+["zn","py","pc"].forEach(function(i){$(i).oninput=up;$(i).onchange=up});$("snd").onclick=send;
+$("again").onclick=function(){for(var j in CART)delete CART[j];for(var k in S.last)CART[k]=S.last[k];cartSave();up()};
+function noOnline(){var o=$("py").querySelector('option[value="Online"]');if(o)o.remove();up()}
+fetch("/api/config").then(function(r){return r.json()}).then(function(c){if(!c.chapa)noOnline()}).catch(noOnline);
+window.onL=up;
+</script></body></html>

@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Reserve a Table – Beza Café | ቦታ ማስያዝ</title>
+<meta name="claude:search" content="Table reservation page for Beza Café. Choose name, date, time and number of guests and send the booking request on WhatsApp.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="stylesheet" href="style.css"></head><body>
+<div class="ph"><div class="w"><h1 data-i="res"></h1><p data-i="rs"></p></div></div>
+<section><div class="w"><form class="box" onsubmit="return false">
+<label data-i="nm"></label><input id="rn" maxlength="60"><label data-i="dt"></label><input id="rd" type="date">
+<label data-i="tm"></label><input id="rt" type="time" value="19:00"><label data-i="gs"></label>
+<select id="rg"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7-10</option></select>
+<p style="text-align:center;margin:14px 0 0"><a class="btn g" id="rb" target="_blank" rel="noopener" href="#" data-i="sr"></a></p></form></div></section>
+<script src="data.js"></script><script src="site.js"></script>
+<script>function rv(){var s="Hello Beza Café, I would like to reserve a table.\nName: "+$("rn").value+"\nDate: "+$("rd").value+"\nTime: "+$("rt").value+"\nGuests: "+$("rg").value;$("rb").href="https://wa.me/"+N+"?text="+encodeURIComponent(s)}
+["rn","rd","rt","rg"].forEach(function(i){$(i).oninput=rv;$(i).onchange=rv});rv();</script></body></html>

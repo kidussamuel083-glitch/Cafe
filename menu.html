@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Menu – Beza Café | ምናሌ</title>
+<meta name="claude:search" content="Full menu of Beza Café with prices in Birr. Search, filter fasting dishes, browse coffee, breakfast, Ethiopian food, burgers, pizza, juices and desserts, and add items to the order cart.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="stylesheet" href="style.css"></head><body>
+<div class="ph"><div class="w"><h1 data-i="menu"></h1><p data-i="sb"></p></div></div>
+<section><div class="w"><input id="q" data-p="srch"><div class="chips" id="chips"></div><div class="tabs" id="tabs"></div><div class="m" id="list"></div></div></section>
+<script src="data.js"></script><script src="site.js"></script>
+<script>
+var cat="all",flt="";
+function chips(){var c=$("chips");c.textContent="";[["","all"],["f","fast"],["p","pop"]].forEach(function(x){var b=el("button",flt===x[0]?"on":"",t(x[1]));b.onclick=function(){flt=x[0];chips();list()};c.append(b)})}
+function tabs(){var c=$("tabs");c.textContent="";[["all","","",""]].concat(CT).forEach(function(x){var b=el("button",cat===x[0]?"on":"",x[0]==="all"?t("all"):x[1]+" "+(L==="am"?x[3]:x[2]));b.onclick=function(){cat=x[0];tabs();list()};c.append(b)})}
+function list(){var l=$("list"),q=$("q").value.toLowerCase().trim();l.textContent="";
+ I.forEach(function(m,i){if(cat!=="all"&&m[0]!==cat)return;if(flt==="f"&&!m[4])return;if(flt==="p"&&!m[5])return;if(q&&(m[1]+m[2]).toLowerCase().indexOf(q)<0)return;
+  var d=el("div","it"),a=el("div");a.append(el("h3","",L==="am"?m[2]:m[1]));
+  if(m[4])a.append(el("span","tag","🌿 "+t("fast")));if(m[5])a.append(el("span","tag","★ "+t("pop")));
+  var r=el("div","pr",m[3]+" Birr"),b=el("button","add",t("add"));b.onclick=function(){CART[i]=Math.min(20,(CART[i]||0)+1);cartSave()};r.append(b);d.append(a,r);l.append(d)})}
+$("q").oninput=list;window.onL=function(){chips();tabs();list()};
+</script></body></html>
